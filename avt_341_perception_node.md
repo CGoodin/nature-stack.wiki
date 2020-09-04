@@ -1,0 +1,35 @@
+# Perception Node
+The perception node uses a point cloud and odometry to create a map of obstacle locations in the environment. The map is in the form of a ROS occupancy grid. 
+
+A map cell is determined to be occupied if the highest measured point in that cell exceeds the lowest measured point in that cell by more than a user-defined threshhold.
+
+## Node Overview
+### Subuscribed Topics
+* *avt_341/odometry* ([nav_msgs/Odometry](http://docs.ros.org/kinetic/api/nav_msgs/html/msg/Odometry.html)) Vehicle odometry from real-time-kinematic or other localization sensor.
+* *avt_341/points* ([sensor_msgs/PointCloud2](http://docs.ros.org/kinetic/api/sensor_msgs/html/msg/PointCloud2.html)) Vehicle odometry from real-time-kinematic or other localization sensor.
+
+### Published Topics
+* *avt_341/occupancy_grid* ([nav_msgs/OccupancyGrid](http://docs.ros.org/kinetic/api/nav_msgs/html/msg/OccupancyGrid.html)) Grid showing obstacle locations.
+
+### Parameters
+
+* *~grid_size* (double, default: 500.0) The spatial extent of the map on one side, in meters. The map will be square
+* *~grid_res* (double, default: 1.0) The size of a grid cell, in meters.
+* *~warmup_time* (double, default: 1.0) The amount of time in seconds for which the perception node will idle after startup. This gives time for the sensors and other algorithms to come online.
+* *~thresh* (double, default: 1.0) The height / slope threshhold used to determine if a cell is an obstacle.
+* *~use_elevation* (bool, default: false) If true, the absolute value of the elevation range in a cell will be compared to the value of "thresh" to determine if the cell is occupied. If false, the cell slope ((highest-lowest)/resolution) will be compared to thresh.
+* *~use_registered* (bool, default: false) If true, the algorithm will assume the incoming point cloud is already registered to world coordinates. If false, the point cloud will be registered using the recieved odometry.
+
+
+### Launch File
+An example launch file entry for the perception node is shown below.
+```xml
+<node name="perception_node" pkg="avt_341" type="avt_341_perception_node" required="true" output="screen">
+  <param name="use_elevation" value="false" />
+  <param name="slope_threshold" value="0.5" />
+  <param name="grid_size" value="200.0" />
+  <param name="grid_res" value="1.0" />
+  <param name="warmup_time" value="5.0" />
+  <param name="use_registered" value="true" />
+</node>
+```
