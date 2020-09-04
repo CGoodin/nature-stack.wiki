@@ -29,25 +29,3 @@ The planning algorithm requires a road centerline to follow. In the off-road cas
 * *~w_s* (double, default: 0.2) The "static safety" weight for the path cost.
 * *~w_d* (double, default: 0.2) The "dynamic safety" weight for the path cost.
 * *~w_r* (double, default: 0.4) The "path deviation" weight for the path cost.
-
-
-### Launch File
-An example launch file entry for the local planner is given below.
-```xml
-<node name="local_planner_node" pkg="avt_341" type="avt_341_local_planner_node" output="screen" required="true" >
-    <param name="path_look_ahead" value="40.0" /> 
-    <param name="vehicle_width" value="3.0" />
-    <param name="num_paths" value="21" />
-    <param name="max_steer_angle" value="0.43" />
-    <param name="output_path_step" value="0.5" />
-    <param name="path_integration_step" value="0.25" />
-    <param name="dilation_factor" value="2" />
-    <param name="w_c" value="0.3" />
-    <param name="w_s" value="0.5" />
-    <param name="w_d" value="0.0" />
-    <param name="w_r" value="0.2" /> 
-    <param name="rate" value="10.0" />
-    <param name="trim_path" value="false" />
-    <param name="display" value="true" />
-</node>
-```

@@ -1,12 +1,15 @@
 # AVT-341
 This ROS package implements autonomy algorithms for the NATO AVT-341. These algorithms are intended to be run with a simulator such as the [MSU Autonomous Vehicle Simulator (MAVS)](http://www.cavs.msstate.edu/capabilities/mavs.php).
 
-The autonomy is divided into four basic components:
+The package has four nodes:
 * [Perception](wiki/avt_341_perception_node)
 * [Global Path](wiki/avt_341_global_path_node)
 * [Local Planning](wiki/avt_341_local_planner_node)
 * [Control](wiki/avt_341_control_node)
 
+The autonomy takes [user-defined waypoints](wiki/waypoints) as input and follows the path with obstacle detection and avoidance. There is an example [launch file](wiki/launch_file) that demonstrates how to run the algorithms. 
+
+The [robot configuration](wiki/robot_configuration) is defined in a URDF file and is primarily for [visualization purposes](wiki/visualization).
 
 ## Requirements
 Ubuntu 16.04 with [ROS-Kinetic](http://wiki.ros.org/kinetic/Installation/Ubuntu) and a functioning [catkin workspace](http://wiki.ros.org/catkin/Tutorials/create_a_workspace) are required to build and run this code. It **may** work with more recent releases of Ubuntu but has not been tested.

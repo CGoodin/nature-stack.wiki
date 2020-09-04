@@ -17,13 +17,3 @@ The global path node also monitors the vehicle odometry to check when the simula
 * *waypoints_x* ([double]) X-coordinates of the waypoints list, in local ENU coordinates.
 * *waypoints_y* ([double]) Y-coordinates of the waypoints list, in local ENU coordinates.
 * *~goal_dist* (double, default: 3.0) The minimum distance from the final goal the vehicle must reach to complete the simulation, in meters.
-
-### Launch File
-The launch file must contain an entry to load te waypoints and an entry to start the node.
-```xml
-<rosparam file="$(find avt_341)/config/waypoints.yaml" />
-
-<node name="global_path_node" pkg="avt_341" type="avt_341_global_path_node" required="true" output="screen" >
-  <param name="goal_dist" value="4.0" /> 
-</node>
-```

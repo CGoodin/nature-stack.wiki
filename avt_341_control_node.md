@@ -22,14 +22,3 @@ The control algorithm uses the current vehicle state, recieved as an odometry me
 * *~vehicle_mavs_steer_angle_degrees* (double, default: 25.0) Maximum steering angle of the vehicle in degrees.
 * *~vehicle_speed* (double, default: 5.0) The disred speed in m/s.
 * *~steering_coefficient* (double, default: 2.0) Higher value equals smoother steering, lower gives more agressive steering.
-
-### Launch File
-An example launch file entry for the vehicle control node is given below.
-```xml
-<node name="vehicle_control_node" pkg="avt_341" type="avt_341_control_node" required="true" output="screen" >
-  <param name="vehicle_wheelbase" value="2.0" />
-  <param name="vehicle_max_steer_angle_degrees" value="30.0" />
-  <param name="steering_coefficient" value="2.5" />
-  <param name="vehicle_speed" value="5.0" />
-</node>
-```

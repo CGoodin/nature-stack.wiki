@@ -19,17 +19,3 @@ A map cell is determined to be occupied if the highest measured point in that ce
 * *~thresh* (double, default: 1.0) The height / slope threshhold used to determine if a cell is an obstacle.
 * *~use_elevation* (bool, default: false) If true, the absolute value of the elevation range in a cell will be compared to the value of "thresh" to determine if the cell is occupied. If false, the cell slope ((highest-lowest)/resolution) will be compared to thresh.
 * *~use_registered* (bool, default: false) If true, the algorithm will assume the incoming point cloud is already registered to world coordinates. If false, the point cloud will be registered using the recieved odometry.
-
-
-### Launch File
-An example launch file entry for the perception node is shown below.
-```xml
-<node name="perception_node" pkg="avt_341" type="avt_341_perception_node" required="true" output="screen">
-  <param name="use_elevation" value="false" />
-  <param name="slope_threshold" value="0.5" />
-  <param name="grid_size" value="200.0" />
-  <param name="grid_res" value="1.0" />
-  <param name="warmup_time" value="5.0" />
-  <param name="use_registered" value="true" />
-</node>
-```
