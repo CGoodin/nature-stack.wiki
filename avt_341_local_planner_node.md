@@ -3,18 +3,15 @@ The local planning algorithm is a spline-based planner for local path planning. 
 
 The planning algorithm requires a road centerline to follow. In the off-road case, the road centerline is assumed to be the "global path" published by the [global path node](wiki/avt_341_global_path.md).
 
-
-## Node Overview
-### Subuscribed Topics
+## Subuscribed Topics
 * *avt_341/odometry* ([nav_msgs/Odometry](http://docs.ros.org/kinetic/api/nav_msgs/html/msg/Odometry.html)) Vehicle odometry from real-time-kinematic or other localization sensor.
 * *avt_341/occupancy_grid* ([nav_msgs/OccupancyGrid](http://docs.ros.org/kinetic/api/nav_msgs/html/msg/OccupancyGrid.html)) Grid showing obstacle locations.
 * *avt_341/global_path* ([nav_msgs/Path](http://docs.ros.org/kinetic/api/nav_msgs/html/msg/Path.html)) Global path defined by user as waypoints in East-North-Up coordinates.
 
-### Published Topics
+## Published Topics
 * *avt_341/local_path* ([nav_msgs/Path](http://docs.ros.org/kinetic/api/nav_msgs/html/msg/Path.html)) Local path with obstacle avoidance and safe steering properties.
 
-### Parameters
-
+## Parameters
 * *~path_look_ahead* (double, default: 15.0) Defines how far along the global path the planner should look for calculating obstacle avoidance and comfort planning.
 * *~vehicle_width* (double, default: 3.0) The width of the vehicle in meters.
 * *~num_paths* (int, default: 31) The number of candidate paths to generate. More paths will result in a more optimal solution, but increase the computation time.

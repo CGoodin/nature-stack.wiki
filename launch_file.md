@@ -11,7 +11,7 @@ The next line loads the desired wayponts for the global path. Other files beside
 <rosparam file="$(find avt_341)/config/waypoints.yaml" /> 
 ```
 
-The next four lines handle the publishing and dynamic updating of the transform tree.
+The next four lines handle the publishing and dynamic updating of the transform tree, including the [robot state publisher](wiki/robot_state_publisher).
 ```xml
 <param name="robot_description" command="cat $(find avt_341)/config/avt_bot.urdf" />
 <node name="robot_state_publisher" pkg="robot_state_publisher" type="state_publisher" />
@@ -19,7 +19,7 @@ The next four lines handle the publishing and dynamic updating of the transform 
 <node name="state_publisher" pkg="avt_341" type="avt_bot_state_publisher_node" />
 ```
 
-Next, the perception algorithm and parameters are launched.
+Next, the [perception algorithm](wiki/avt_341_perception_node) and parameters are launched.
 ```xml
 <node name="perception_node" pkg="avt_341" type="avt_341_perception_node" required="true" output="screen">
     <param name="use_elevation" value="false" />
@@ -30,7 +30,7 @@ Next, the perception algorithm and parameters are launched.
     <param name="use_registered" value="true" />
 </node>
 ```
-Followed by the vehicle control node
+Followed by the [vehicle control node](wiki/avt_341_control_node)
 ```xml
 <node name="vehicle_control_node" pkg="avt_341" type="avt_341_control_node" required="true" output="screen" >
 <param name="vehicle_wheelbase" value="2.0" />
@@ -39,14 +39,14 @@ Followed by the vehicle control node
 <param name="vehicle_speed" value="5.0" />
 </node>
 ```
-and global path node
+and [global path node](wiki/avt_341_global_path_node).
 ```xml
 <node name="global_path_node" pkg="avt_341" type="avt_341_global_path_node" required="true" output="screen" >
     <param name="goal_dist" value="4.0" /> 
 </node>
 ```
 
-The local planner with parameters is launched
+The [local planner](wiki/avt_341_local_planner_node) with parameters is launched:
 ```xml
 <node name="local_planner_node" pkg="avt_341" type="avt_341_local_planner_node" output="screen" required="true" >
     <param name="path_look_ahead" value="40.0" /> 
@@ -66,7 +66,7 @@ The local planner with parameters is launched
 </node>
 ```
 
-Finally, the simulation test node, which subscribes to and publishes topics, is launched.
+Finally, the [simulation test node](wiki/sim_test_node), which subscribes to and publishes topics, is launched.
 ```xml
 <node name="sim_test_node" pkg="avt_341" type="avt_341_sim_test_node" required="true" output="screen" />
 ```

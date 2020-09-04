@@ -3,15 +3,14 @@ The perception node uses a point cloud and odometry to create a map of obstacle 
 
 A map cell is determined to be occupied if the highest measured point in that cell exceeds the lowest measured point in that cell by more than a user-defined threshhold.
 
-## Node Overview
-### Subuscribed Topics
+## Subuscribed Topics
 * *avt_341/odometry* ([nav_msgs/Odometry](http://docs.ros.org/kinetic/api/nav_msgs/html/msg/Odometry.html)) Vehicle odometry from real-time-kinematic or other localization sensor.
-* *avt_341/points* ([sensor_msgs/PointCloud2](http://docs.ros.org/kinetic/api/sensor_msgs/html/msg/PointCloud2.html)) Vehicle odometry from real-time-kinematic or other localization sensor.
+* *avt_341/points* ([sensor_msgs/PointCloud2](http://docs.ros.org/kinetic/api/sensor_msgs/html/msg/PointCloud2.html)) Point cloud from lidar sensor or stereo camera.
 
-### Published Topics
+## Published Topics
 * *avt_341/occupancy_grid* ([nav_msgs/OccupancyGrid](http://docs.ros.org/kinetic/api/nav_msgs/html/msg/OccupancyGrid.html)) Grid showing obstacle locations.
 
-### Parameters
+## Parameters
 
 * *~grid_size* (double, default: 500.0) The spatial extent of the map on one side, in meters. The map will be square
 * *~grid_res* (double, default: 1.0) The size of a grid cell, in meters.

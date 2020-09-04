@@ -4,20 +4,17 @@ by Jarrod M. Snider.
 
 The control algorithm uses the current vehicle state, recieved as an odometry message, and the current local path to calculate a vehicle control command, delivered as a twist message.
 
-
-## Node Overview
-### Subuscribed Topics
+## Subuscribed Topics
 * *avt_341/odometry* ([nav_msgs/Odometry](http://docs.ros.org/kinetic/api/nav_msgs/html/msg/Odometry.html)) Vehicle odometry from real-time-kinematic or other localization sensor.
 * *avt_341/local_path* ([nav_msgs/Path](http://docs.ros.org/kinetic/api/nav_msgs/html/msg/Path.html)) Local path with obstacle avoidance and safe steering properties.
 
-### Published Topics
+## Published Topics
 * *avt_341/cmd_vel* ([geometry_msgs/Twist](https://docs.ros.org/api/geometry_msgs/html/msg/Twist.html)) Output driving command.
   * throttle = *cmd_vel.linear.x*
   * braking = *cmd_vel.linear.y*
   * steering = *cmd_vel.angular.z*
 
-### Parameters
-
+## Parameters
 * *~wheelbase* (double, default: 2.6) Front-axle to rear-axle length of the vehicle, in meters.
 * *~vehicle_mavs_steer_angle_degrees* (double, default: 25.0) Maximum steering angle of the vehicle in degrees.
 * *~vehicle_speed* (double, default: 5.0) The disred speed in m/s.
