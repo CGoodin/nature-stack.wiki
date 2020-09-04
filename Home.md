@@ -2,10 +2,10 @@
 This ROS package implements autonomy algorithms for the NATO AVT-341. These algorithms are intended to be run with a simulator such as the [MSU Autonomous Vehicle Simulator (MAVS)](http://www.cavs.msstate.edu/capabilities/mavs.php).
 
 The autonomy is divided into four basic components:
-* [Perception](wiki/avt_341_perception_node.md)
-* [Global Path](wiki/avt_341_global_path_node.md)
-* [Local Planning](wiki/avt_341_local_planner_node.md)
-* [Control](wiki/avt_341_control_node.md)
+* [Perception](wiki/avt_341_perception_node)
+* [Global Path](wiki/avt_341_global_path_node)
+* [Local Planning](wiki/avt_341_local_planner_node)
+* [Control](wiki/avt_341_control_node)
 
 
 ## Requirements
