@@ -1,7 +1,7 @@
 # Global Path Node
 The global path node publishes a set of user-defined waypoints that are used by the local planner as the desired center-line for the local path.
 
-The waypoints are provided in a YAML file, which must be loaded by the ROS parameter server when the simulation is run.
+The waypoints are provided in a YAML file, which must be loaded by the ROS parameter server when the simulation is run. **Performance of the local planner will be optimal if the waypoints are spaced 0.5-2.5 meters.**
 
 The global path node also monitors the vehicle odometry to check when the simulation is complete. When the vehicle reaches the final waypoint, the simulation is complete and the global path node will shut down.
 
