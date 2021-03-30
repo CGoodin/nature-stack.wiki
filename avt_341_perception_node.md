@@ -14,7 +14,10 @@ A map cell is determined to be occupied if the highest measured point in that ce
 
 ## Parameters
 
-* *~grid_size* (double, default: 500.0) The spatial extent of the map on one side, in meters. The map will be square
+* *~grid_width* (double, default: 500.0) The spatial extent of the map in the x/east direction, in meters.
+* *~grid_height* (double, default: 500.0) The spatial extent of the map in the y/north direction, in meters.
+* *~grid_llx* (double, default: -250.0) The ENU coordinate of the lower-left corner of the grid in the x/east direction, in meters.
+* *~grid_lly* (double, default: -250.0) The ENU coordinate of the lower-left corner of the grid in the y/north direction, in meters.
 * *~grid_res* (double, default: 1.0) The size of a grid cell, in meters.
 * *~warmup_time* (double, default: 1.0) The amount of time in seconds for which the perception node will idle after startup. This gives time for the sensors and other algorithms to come online.
 * *~thresh* (double, default: 1.0) The height / slope threshhold used to determine if a cell is an obstacle.
