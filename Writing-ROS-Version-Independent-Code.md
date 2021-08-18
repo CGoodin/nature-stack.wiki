@@ -21,14 +21,14 @@
 - All node or algorithm code which previously directly referenced ROS version specific headers should now instead reference these proxy classes with ROS version independent interfaces.
 - In this way, all algorithm and node code will not directly depend on a specific version of ROS and should be directly portable between ROS1 and ROS2 branches.
 
-#### Before ROS Independence Changes
+__Before ROS Independence Changes__  
 Node and algorithm code directly reference ROS version specific interfaces, making them ROS version dependent. Porting between ROS1 and ROS2 branches is difficult.
 
 <p align="center">
 <img src="https://github.com/stefanwapnick/avt_341_resources/blob/master/BlockDiagramROSDependent.png" height="300">  
 </p>
 
-#### After ROS Independence Changes 
+__After ROS Independence Changes__  
 Node and algorithm code reference "wrapper" or "proxy" classes which have ROS version independent interfaces, thus making them ROS independent.
 
 <p align="center">
@@ -43,7 +43,7 @@ __Summary: If your code directly references any ROS specific headers then it is 
 
 ## Algorithm Code Referencing ROS Version Specific Messages: 
 
-#### :x: ROS 1 Version (Don't Use)
+__:x: ROS 1 Version (Don't Use)__
 
 ```cpp
 #include "geometry_msgs/Twist.h"
@@ -52,7 +52,7 @@ void function(geometry_msgs::Twist msg){
 }
 ```
 
-#### :x: ROS 2 Version (Don't Use)
+__:x: ROS 2 Version (Don't Use)__
 
 ```cpp
 #include "geometry_msgs/msg/twist.hpp"
@@ -61,7 +61,7 @@ void function(geometry_msgs::msg::Twist msg){
 }
 ```
 
-#### :heavy_check_mark: ROS Version Independent Syntax
+__:heavy_check_mark: ROS Version Independent Syntax__  
 Reference `avt_341/node/ros_types.h` and all message types have ```avt_341::msg``` namespace
 
 ```cpp
@@ -73,7 +73,7 @@ void function(avt_341::msg::Twist msg){
 
 ## Node Code Referencing ROS Version Specific Publisher, Subscribers, Node Creation:
 
-#### :x: ROS 1 Version (Don't Use)
+__:x: ROS 1 Version (Don't Use)__
 
 ```cpp
 #include "ros/ros.h"
@@ -100,7 +100,7 @@ int main(int argc, char** argv) {
 
 ```
 
-#### :x: ROS 2 Version (Don't Use)
+__:x: ROS 2 Version (Don't Use)__
 
 ```cpp
 
@@ -128,7 +128,7 @@ int main(int argc, char** argv) {
 
 ```
 
-#### :heavy_check_mark: ROS Version Independent Syntax
+__:heavy_check_mark: ROS Version Independent Syntax__  
 Use ROS version independent interfaces from node proxy in `avt_341/node/node_proxy.h`
 
 ```cpp
