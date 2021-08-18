@@ -6,9 +6,9 @@
 [Motivation](#motivation)  
 [Overview](#overview)  
 [Examples](#examples)  
-[Getting Help](#getting_help)  
+[Getting Help](#getting-help)  
 [Limitations](#limitations)  
-[Additional Resources](#additional_resources)  
+[Additional Resources](#additional-resources)  
 
 # Motivation 
 - Multiple groups use this repository over different operating systems (Linux, Windows) and ROS versions (ROS1, ROS2).
