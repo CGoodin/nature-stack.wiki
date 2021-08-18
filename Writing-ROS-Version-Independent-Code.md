@@ -13,7 +13,7 @@
 # Motivation 
 - Multiple groups use this repository over different operating systems (Linux, Windows) and ROS versions (ROS1, ROS2).
 - We currently maintain both ROS1 and ROS2 branches to maximize compatibility for all users.
-- It is desired to share as much common code between ROS1 and ROS2 branches such that syncing changes between branches can be done easily.
+- It is desired to share as much common code as possible between ROS1 and ROS2 branches such that syncing changes between branches can be done easily.
 
 # Overview
 - We have moved all ROS version specific code to their own "wrapper" or "proxy" classes.
@@ -38,7 +38,7 @@ Node and algorithm code reference "wrapper" or "proxy" classes which have ROS ve
 # Examples
 __Summary: If your code directly references any ROS specific headers then it is not ROS version independent. Reference the "wrapper" or "proxy" headers instead.__
 
-- Below are some examples of how ROS1 or ROS2 specific code is changes to the ROS independent version.
+- Below are some examples of how ROS1 or ROS2 version specific code is changes to the ROS version independent format.
 - There are also numerous examples in the current repository of ROS version independent code which can be used as a reference.
 
 ## Algorithm Code Referencing ROS Version Specific Messages: 
@@ -129,7 +129,7 @@ int main(int argc, char** argv) {
 ```
 
 __:heavy_check_mark: ROS Version Independent Syntax__  
-Use ROS version independent interfaces from node proxy in `avt_341/node/node_proxy.h`
+Use ROS version independent interfaces from node proxy in `avt_341/node/node_proxy.h`  
 
 ```cpp
 #include "avt_341/node/ros_types.h"
@@ -155,7 +155,7 @@ int main(int argc, char** argv) {
 ```
 
 # Getting Help 
-If you find that your changes cannot be incorporated with the current ROS independent interfaces, please file a [new issue](https://github.com/CGoodin/avt_341/issues/new).
+If you find that commits to the repository cannot be incorporated with the current ROS independent interfaces, please file a [new issue](https://github.com/CGoodin/avt_341/issues/new).
 
 # Limitations 
 Additional ROS1 and ROS2 specific node features such as nodelets or classes which inherit from ```rclcpp::Node``` are not currently supported when writing ROS version independent code in this repository. ROS version independent interfaces only currently support the legacy, inline way of creating nodes in ROS2.
