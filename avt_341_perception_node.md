@@ -20,6 +20,7 @@ A map cell is determined to be occupied if the highest measured point in that ce
 * *~grid_lly* (double, default: -250.0) The ENU coordinate of the lower-left corner of the grid in the y/north direction, in meters.
 * *~grid_res* (double, default: 1.0) The size of a grid cell, in meters.
 * *~warmup_time* (double, default: 1.0) The amount of time in seconds for which the perception node will idle after startup. This gives time for the sensors and other algorithms to come online.
+* *~time_register_window* (double, default: 0.02) The maximum amount of time in seconds for which an odometry message can be synchronized with a point cloud message for point cloud registration. If  point cloud message does not have a matching odometry message within plus or minus *time_register_window* seconds, it will be ignored.
 * *~thresh* (double, default: 1.0) The height / slope threshhold used to determine if a cell is an obstacle.
 * *~use_elevation* (bool, default: false) If true, the absolute value of the elevation range in a cell will be compared to the value of "thresh" to determine if the cell is occupied. If false, the cell slope ((highest-lowest)/resolution) will be compared to thresh.
 * *~use_registered* (bool, default: false) If true, the algorithm will assume the incoming point cloud is already registered to world coordinates. If false, the point cloud will be registered using the recieved odometry.
