@@ -14,6 +14,7 @@ The planning algorithm requires a road centerline to follow. In the off-road cas
 ## Parameters
 * *~path_look_ahead* (double, default: 15.0) Defines how far along the global path the planner should look for calculating obstacle avoidance and comfort planning.
 * *~vehicle_width* (double, default: 3.0) The width of the vehicle in meters.
+* *~use_global_path* (bool, default: false) If true, use the global path published by the global path node as the desired centerline. If false, use the user-defined input waypoints as the desired centerline.
 * *~num_paths* (int, default: 31) The number of candidate paths to generate. More paths will result in a more optimal solution, but increase the computation time.
 * *~max_steer_angle* (double, default: 0.5) The maximum desired steering angle of the vehicle, in radians.
 * *~output_path_step* (double, default: 0.5) The spacing between points in the output path, in meters. 
