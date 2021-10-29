@@ -10,7 +10,9 @@ The global path node also monitors the vehicle odometry to check when the simula
 
 ## Published Topics
 * *avt_341/global_path* ([nav_msgs/Path](http://docs.ros.org/kinetic/api/nav_msgs/html/msg/Path.html)) Global path defined by user as waypoints in East-North-Up coordinates.
-* *avt_341/state* The current simulation state, which can be -1, 0, 1, 2, 3
+* *avt_341/current_waypoint* ([std_msgs/Int32](http://docs.ros.org/en/api/std_msgs/html/msg/Int32.html)) ID number of the current waypoint.
+* *avt_341/distance_to_current_waypoint* ([std_msgs/Float64](http://docs.ros.org/en/api/std_msgs/html/msg/Float64.html)) Lateral distance to the current waypoint in meters.
+* *avt_341/state* ([std_msgs/Int32](http://docs.ros.org/en/api/std_msgs/html/msg/Int32.html)) The current simulation state, which can be -1, 0, 1, 2, 3
 	* -1: Idling in startup state - no waypoints loaded or recieved
     * 0: Active - following waypoint path
     * 1: Idling in end state - bring vehicle to a smooth stop after reaching the final waypoint in the current path

@@ -19,3 +19,4 @@ The control algorithm uses the current vehicle state, recieved as an odometry me
 * *~vehicle_mavs_steer_angle_degrees* (double, default: 25.0) Maximum steering angle of the vehicle in degrees.
 * *~vehicle_speed* (double, default: 5.0) The disred speed in m/s.
 * *~steering_coefficient* (double, default: 2.0) Higher value equals smoother steering, lower gives more agressive steering.
+* *~throttle_coefficient* (double, default: 1.0) Scale factor for the output of the throttle. >1.0 makes the acceleration more agressive, <1.0 makes the acceleration more sluggish
