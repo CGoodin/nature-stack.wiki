@@ -7,7 +7,10 @@ The package has four nodes:
 * [Local Planning](wiki/avt_341_local_planner_node)
 * [Control](wiki/avt_341_control_node)
 
-The autonomy takes [user-defined waypoints](wiki/waypoints) as input and follows the path with obstacle detection and avoidance. There is an example [launch file](wiki/launch_file) that demonstrates how to run the algorithms. 
+The autonomy takes [user-defined waypoints](wiki/waypoints) as input and follows the path with obstacle detection and avoidance. There is an example [launch file](wiki/launch_file) that demonstrates how to run the algorithms.
+
+ 
+There is also a [map node which publishes a map based on user defined obstacles](wiki/avt_341_map_publisher_node). This can be used to "spoof" the perception system and take sensing out of the loop entirely. This is useful when a user wishes to study only path planning or control. 
 
 The [robot configuration](wiki/robot_configuration) is defined in a URDF file and is primarily for [visualization purposes](wiki/visualization).
 
