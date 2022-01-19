@@ -4,7 +4,9 @@ This ROS package implements autonomy algorithms for the NATO AVT-341. These algo
 The package has four nodes:
 * [Perception](wiki/avt_341_perception_node)
 * [Global Path](wiki/avt_341_global_path_node)
-* [Local Planning](wiki/avt_341_local_planner_node)
+* Local Planning
+  * [Spline planner](wiki/avt_341_local_planner_node)
+  * [Potential field planner](wiki/avt_341_potential_field_planner_node)
 * [Control](wiki/avt_341_control_node)
 
 The autonomy takes [user-defined waypoints](wiki/waypoints) as input and follows the path with obstacle detection and avoidance. There is an example [launch file](wiki/launch_file) that demonstrates how to run the algorithms.
