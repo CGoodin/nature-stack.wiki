@@ -1,5 +1,5 @@
-# AVT-341
-This ROS package implements autonomy algorithms for the NATO AVT-341. These algorithms are intended to be run with a simulator such as the [MSU Autonomous Vehicle Simulator (MAVS)](http://www.cavs.msstate.edu/capabilities/mavs.php).
+# NATURE Stack
+This ROS package implements autonomy algorithms for the NATURE Stack. These algorithms are intended to be run with a simulator such as the [MSU Autonomous Vehicle Simulator (MAVS)](http://www.cavs.msstate.edu/capabilities/mavs.php).
 
 The package has four nodes:
 * [Perception](wiki/avt_341_perception_node)
